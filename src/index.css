@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fffdf7;
+    color: #1f1a17;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #fffdf7;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes gentle-steam {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-9px) scaleY(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.18) scaleX(0.94);
+    opacity: 1;
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(4px) scale(0.7);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-8px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes float-bob-a {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+@keyframes float-bob-b {
+  0%, 100% {
+    transform: translateY(0px) rotate(8deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-8deg);
+  }
+}
+
+@keyframes pot-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-8px) scale(1.04);
+  }
+  70% {
+    transform: translateY(2px) scale(0.98);
+  }
+}
+
+@keyframes pot-shake {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-7px) rotate(-2.5deg);
+  }
+  40% {
+    transform: translateX(7px) rotate(2.5deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(1.5deg);
+  }
+}
+
+.animate-steam {
+  animation: gentle-steam 2.1s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-flicker 0.65s ease-in-out infinite;
+}
+
+.animate-bubble {
+  animation: bubble-rise 1.4s ease-in-out infinite;
+}
+
+.animate-float-a {
+  animation: float-bob-a 5.2s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-bob-b 6s ease-in-out infinite;
+}
+
+.animate-pot-bounce {
+  animation: pot-bounce 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-pot-shake {
+  animation: pot-shake 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-steam,
+  .animate-flame,
+  .animate-bubble,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-pot-bounce,
+  .animate-pot-shake {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Bếp Minh Anh — Portfolio Nấu Ăn",
+  "description": "Portfolio tương tác theo chủ đề game nấu ăn của Đoàn Minh Anh, sinh viên năm nhất ngành Khoa học dữ liệu tại Đại học Ngoại thương.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
